@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="csstrial.css">
+    <link rel="stylesheet" href="styledashuser.css">
+    <title>Document</title>
+</head>
+<body>
+ <!-- =============== Navigation ================ -->
+ <div class="container">
+  <div class="navigation">
+      <ul>
+          <li>
+              <a href="#" ><img src="logo1.png" class="logo"></a>
+          </li>
+
+          <li>
+              <a href="dashuser.html">
+                  <span class="icon">
+                      <ion-icon name="home-outline"></ion-icon>
+                  </span>
+                  <span class="title">Dashboard</span>
+              </a>
+          </li>
+
+          <li>
+              <a href="cv.html">
+                  <span class="icon">
+                      <ion-icon name="document-text-outline"></ion-icon>
+                  </span>
+                  <span class="title">Fill Form</span>
+              </a>
+          </li>
+
+          <li>
+              <a href="score_offre.php">
+                  <span class="icon">
+                      <ion-icon name="megaphone-outline"></ion-icon>
+                  </span>
+                  <span class="title">Job Opportunities</span>
+              </a>
+          </li>
+
+
+          <li>
+              <a href="suivi_candidature.php">
+                  <span class="icon">
+                      <ion-icon name="locate-outline"></ion-icon>
+                  </span>
+                  <span class="title">Tracking Submissions</span>
+              </a>
+          </li>
+
+          <li>
+              <a href="#">
+                  <span class="icon">
+                      <ion-icon name="person-outline"></ion-icon>
+                  </span>
+                  <span class="title">Edit Profile</span>
+              </a>
+          </li>
+
+          <li>
+              <a href="logout.php">
+                  <span class="icon">
+                      <ion-icon name="log-out-outline"></ion-icon>
+                  </span>
+                  <span class="title">Sign Out</span>
+              </a>
+          </li>
+      </ul>
+  </div>
+  <!-- ========================= Main ==================== -->
+  <div class="main">
+      <div class="topbar">
+          <div class="toggle">
+              <ion-icon name="menu-outline"></ion-icon>
+          </div>
+
+          <div class="search">
+              <label>
+                  <input type="text" placeholder="Search here">
+                  <ion-icon name="search-outline"></ion-icon>
+              </label>
+          </div>
+
+          <div class="user">
+              <img src="pro.jpg" alt="">
+          </div>
+      </div>
+
+
+<section>
+  <div class="form-box">
+      <div class="form-value">
+
+    <form id="formCv" name="formCv" method="post" action="cv.php" enctype="multipart/form-data" >
+        <fieldset>
+        <legend> Personal informations </legend>
+        <label>First name</label>
+        <input type="text" name="fname" id="fname" placeholder="First name" >
+        <br></br>
+        <label>Last name</label>
+        <input type="text" name="lname" id="lname" placeholder="Last name" >
+        <br></br>
+        <label> Birthdate </label>
+        <input type="date" name="birthdate" required >  
+        <br></br>
+        <label>Email</label>
+        <input id="email" name="email" type="text">
+        <br></br>
+        <label>Address</label>
+        <textarea id="Address" name="Address" type="text"> </textarea>
+        <br></br>
+        <label>Phone number</label>
+        <input type="number" name="number" id="number" placeholder="Number" >
+        <br></br>
+
+      </fieldset>
+        <fieldset  >
+          <legend > Civil State </legend>
+          <input type="radio" name="CivilState" value="0" id="single" required/> 
+          <label for="single">single</label><br>
+          <input type="radio" name="CivilState" value="1" id="married" required/> 
+          <label for="married">married</label><br>
+          <input type="radio" name="CivilState" value="2" id="divorced" required />
+          <label for="divorced">divorced</label><br>
+          <input type="radio" name="CivilState" value="3" id="widow" required/>
+          <label for="widow">widow</label><br>
+        </fieldset>
+       <fieldset>
+
+        
+        <legend>Skills</legend>
+        <select multiple name="competences[]" id="competences">
+          <optgroup label="Languages" required>
+          <option value="1">arabic </option>
+          <option value="2">french</option>
+          <option value="3">english</option>
+          <option value="4">spanish</option>
+          <option value="5">italian</option>
+          <option value="6">turkish</option>
+          </optgroup>
+          
+          <optgroup label="web developement" required>
+          <option value="7">HTML5 </option>
+          <option value="8">CCS3</option>
+          <option value="9">JavaScript</option>
+          <option value="10">PHP5</option>
+          </optgroup>
+          <optgroup label="Programming Languages" required>
+            <option value="11">JAVA</option>
+            <option value="12">C#</option>
+            <option value="13">PYTHON</option>
+            <option value="14">C</option>
+          </optgroup>
+          <br></br>
+        </select>
+      </fieldset>
+          
+    
+        
+          <fieldset> 
+            <legend> Degree </legend>
+            <input type="checkbox" name="diplomas[]" value="1" id="Bachelor" data-name="diplomas"/> 
+            <label for="Bachelor">Bachelor</label><br>
+            <input type="checkbox" name="diplomas[]" value="2" id="licence" /> 
+            <label for="licence">Licence</label><br>
+            <input type="checkbox" name="diplomas[]" value="3" id="master" data-name="diplomas" /> 
+            <label for="master">Master</label><br>
+            <input type="checkbox" name="diplomas[]" value="4" id="Phd" data-name="diplomas" /> 
+            <label for="Phd">Phd</label>
+          </fieldset>
+         <fieldset>
+          <legend> University </legend>
+          <select name="university" id="university">
+            <option value="1" required>Tunis </option>
+            <option value="2" required>Manar</option>
+            <option value="3" required>Carthage</option>
+            <option value="4" required>Sousse</option>
+            <option value="5" required>Sfax</option>
+            <option value="6" required>Jendouba</option>
+            <option value="7" required>Kairouan</option>
+            <option value="8" required>Gabes</option>
+            <br></br>
+           </select>
+
+         </fieldset>
+
+         <fieldset>
+          <legend> Years of experience </legend>
+          <input type="number" name="nbexp" required>
+         </fieldset>
+         <fieldset>
+          <legend > ID image </legend>
+          <input type="file" name="image" accept="image/pdf" required>
+          <br></br>
+         </fieldset>
+          
+         <br></br>
+         <button type="submit" id="submit">finish</button>
+
+            
+    </form>
+  </div></div>
+</section> 
+    <p style="color:red;" id="error"></p>
+
+
+
+        <script>
+
+
+        function isValidName(name) {
+          // Regular expression to match only letters (upper and lowercase)
+          const regex = /^[a-zA-Z]+$/;
+          return regex.test(name);
+        }
+        function validateEmail(email){
+            var emailReg = new RegExp(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/i);
+            return emailReg.test(email);
+             }  
+
+        function isValidPhoneNumber(phoneNumber) {
+          // Regular expression to match only 8 digits
+          const regex = /^\d{8}$/;
+          return regex.test(phoneNumber);
+        }                 
+
+        
+        document.getElementById("formCv").addEventListener("submit",function(e){
+            
+               
+                var error;
+                var fname= document.getElementById("fname");
+                var lname= document.getElementById("lname");
+                var email= document.getElementById("email");  
+                var number= document.getElementById("number");  
+
+                if(formCv.fname.value==="") 
+             {
+              error="First name is required";
+              
+             }
+             else if(!isValidName(formCv.fname.value))
+             {
+              error="Please make sure you are using only alphabets";
+             }
+             else if(formCv.lname.value==="") 
+             {
+              error="Last name is required";
+             }
+             else if(!isValidName(formCv.lname.value))
+             {
+              error="Please make sure you are using only alphabets";
+             }
+             else if(formCv.number.value==="") 
+             {
+              error="Phone number is required";
+             }
+             else if(isValidPhoneNumber(formCv.number.value)==false)
+             {
+              error="Please write correctly your phone number";
+             }
+             else if(formCv.email.value==="") 
+             {
+              error="Email is required";
+             }
+             else if(!validateEmail(email.value)){
+              error="Email is not correct";
+             } 
+
+              var valid=false;
+              if (document.getElementById("licence").checked)
+              {valid=true;}
+              if(document.getElementById("master").checked)
+              {valid=true;}
+              if (document.getElementById("Phd").checked)
+              {valid=true;}
+              if (document.getElementById("bachelor").checked)
+              {valid=true;}
+
+             if(!valid)
+             error="Please select at least one degree option";
+ 
+
+
+             if(error)
+             {
+              e.preventDefault();
+              alert("error");
+             // document.getElementById("error").innerHTML=error;
+              return false;
+             }
+             else
+             {
+             alert("SUCCESSFUL");
+             document.getElementById("formCv").submit();
+             }
+    });
+
+
+</script>
+<!-- =========== Scripts =========  -->
+<script src="dashuser.js"></script>
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

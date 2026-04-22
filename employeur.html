@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="registration.css">
+    <title>Registration</title>
+</head>
+<body><section><div class="form-box"> <div class="form-value">
+    <form id ="form" name="form" method="POST" action="employeur.php">
+        <h2>REGISTRATION</h2>
+        <div class="inputbox">
+
+          <input id="cname" name="cname" type="text">
+          <label>Name of the company</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="mlname" name="mlname" type="text">
+          <label>Last name of the manager</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="mfname" name="mfname" type="text">
+          <label>First name of the manager</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="rcode" name="rcode" type="text">
+          <label>Trade register code </label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="email" name="email" type="text">   
+          <label>Email</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="pseudo" name="pseudo" type="text">
+          <label>Pseudo</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="password" name="password" type="password">
+          <label>Password</label></div>
+          <br><br><br>
+          <div class="inputbox">
+
+          <input id="passwordc"  name="passwordc" type="password">
+          <label>Confirm your password</label></div>
+          <br><br><br><br>
+
+
+          <button type="submit" id="submit">finish</button>
+        </div>
+      </form></section> </div>
+
+            <p style="color:red;" id="error"></p>
+
+
+
+            <script>
+        
+              function validateEmail(email){
+            var emailReg = new RegExp(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/i);
+            return emailReg.test(email);
+             }
+        
+             function isValidrcode(rcode) {
+        
+          // Check if rcode contains only digits
+          if (!(/^[a-zA-Z0-9_]{3,16}$/).test(rcode)) {
+            return false;
+          }
+        
+          // If we reach this point, the rcode is valid
+          return true;
+        }
+        
+        function isValidName(name) {
+          // Regular expression to match only letters (upper and lowercase)
+          const regex = /^[a-zA-Z]+$/;
+          return regex.test(name);
+        }
+        
+              document.getElementById("form").addEventListener("submit",function(e){
+              
+                var error;
+        
+                var pseudo=document.getElementById("pseudo");
+                var cname= document.getElementById("cname");
+                var mfname= document.getElementById("mfname");
+                var mlname= document.getElementById("mlname");
+                var email= document.getElementById("email");
+                var password= document.getElementById("password");
+                var passwordc= document.getElementById("passwordc");
+                var rcode= document.getElementById("rcode");
+        
+             if(form.cname.value==="") 
+             {
+              error="Company name is required";
+             }
+             else if(!isValidName(form.cname.value))
+             {
+              error="Please make sure you are using only alphabets in your company name";
+             }
+             else if(form.mlname.value==="") 
+             {
+              error="Manager last name is required";
+             }
+             else if(!isValidName(form.mlname.value))
+             {
+              error="Please make sure you are using only alphabets in your last name";
+             }
+             else if(form.mfname.value==="") 
+             {
+              error="Manager first name is required";
+             }
+             else if(!isValidName(form.mfname.value))
+             {
+              error="Please make sure you are using only alphabets in your first name";
+             }
+             else if(form.rcode.value==="") 
+             {
+              error="Register code is required";
+             }
+             else if(isValidrcode(form.rcode.value)==false)
+             {
+              error="Please write correctly your Register code";
+             }
+             else if(form.email.value==="") 
+             {
+              error="Email is required";
+             }
+             else if(!validateEmail(email.value)){
+              error="Email is not correct";
+             } 
+             else if(form.pseudo.value==="") 
+             {
+              error="Pseudo is required";
+             }
+             else if(form.password.value==="") 
+             {
+              error="Password is required";
+             }
+             else if(form.passwordc.value==="") 
+             {
+              error="Please confirm your password";
+             }
+             else if(form.password.value!=form.passwordc.value)
+             {
+              error="Verify your password";
+             }
+             if (error)
+             {
+              e.preventDefault();
+              alert(error);
+             // document.getElementById("error").innerHTML=error;
+              return false;
+             }
+             else
+         //    alert("SUCCESSFUL");
+             document.getElementById("form").submit();
+            });
+        
+          
+        
+            </script>
+
+
+</body>
+</html>
